@@ -69,9 +69,6 @@
 <svg id="mdi:mouse-left-click-outline">
 <svg xmlns="http://www.w3.org/2000/svg" id="mdi-mouse-left-click-outline" viewBox="0 0 24 24"><path d="M13 9V1.07C13.7 1.16 14.37 1.33 15 1.59C17.33 2.53 19.11 4.53 19.75 7C19.91 7.64 20 8.31 20 9H13M17.66 7C17.18 5.65 16.23 4.5 15 3.81V7H17.66M6 15V13H18V15C18 16.59 17.37 18.12 16.24 19.24C15.12 20.37 13.59 21 12 21C10.41 21 8.88 20.37 7.76 19.24C6.63 18.12 6 16.59 6 15M4 15C4 17.12 4.84 19.16 6.34 20.66C7.84 22.16 9.88 23 12 23C14.12 23 16.16 22.16 17.66 20.66C19.16 19.16 20 17.12 20 15V11H4V15M11 9V1.07C7.06 1.56 4 4.92 4 9H11Z" /></svg>
 </svg>
-<svg id="mdi:mouse-right-click-outline">
-<svg xmlns="http://www.w3.org/2000/svg" id="mdi-mouse-right-click-outline" viewBox="0 0 24 24"><path d="M13 9V1.07C16.94 1.56 20 4.92 20 9H13M11 9V1.07C10.3 1.16 9.63 1.33 9 1.59C6.67 2.53 4.89 4.53 4.25 7C4.09 7.64 4 8.31 4 9H11M6.34 7C6.82 5.65 7.78 4.5 9 3.81V7H6.34M6 15V13H18V15C18 16.59 17.37 18.12 16.24 19.24C15.12 20.37 13.59 21 12 21C10.41 21 8.88 20.37 7.76 19.24C6.63 18.12 6 16.59 6 15M4 15C4 17.12 4.84 19.16 6.34 20.66C7.84 22.16 9.88 23 12 23C14.12 23 16.16 22.16 17.66 20.66C19.16 19.16 20 17.12 20 15V11H4V15Z" /></svg>
-</svg>
 <svg id="mdi:skip-next">
 <svg xmlns="http://www.w3.org/2000/svg" id="mdi-skip-next" viewBox="0 0 24 24"><path d="M16,18H18V6H16M6,18L14.5,12L6,6V18Z" /></svg>
 </svg>
@@ -166,25 +163,25 @@ text.footer {
 }
 
 /* styling for combo tap, and key non-tap label text */
-text.combo, text.hold, text.shifted, text.left, text.right {
+text.combo, text.hold, text.shifted, text.left, text.right, text.tl, text.tr, text.bl, text.br {
     font-size: 11px;
 }
 
-text.hold {
+text.hold, text.bl, text.br {
     text-anchor: middle;
     dominant-baseline: auto;
 }
 
-text.shifted {
+text.shifted, text.tl, text.tr {
     text-anchor: middle;
     dominant-baseline: hanging;
 }
 
-text.left {
+text.left, text.tl, text.bl {
     text-anchor: start;
 }
 
-text.right {
+text.right, text.tr, text.br {
     text-anchor: end;
 }
 
@@ -301,8 +298,8 @@ rect.held, rect.combo.held {
   visibility: hidden;
 }
 </style>
-<g transform="translate(40, 0)" class="layer-MAC">
-<text x="0" y="28" class="label" id="MAC">MAC:</text>
+<g transform="translate(40, 0)" class="layer-WIN">
+<text x="0" y="28" class="label" id="WIN">WIN:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
@@ -373,7 +370,7 @@ rect.held, rect.combo.held {
 <g transform="translate(28, 105)" class="key keypos-13">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<use href="#mdi:apple-keyboard-control" xlink:href="#mdi:apple-keyboard-control" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:apple-keyboard-control"/>
+<text x="0" y="-4" class="key tap">LGUI</text>
 </g>
 <g transform="translate(84, 105)" class="key keypos-14">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
@@ -528,7 +525,7 @@ rect.held, rect.combo.held {
 <g transform="translate(224, 203)" class="key keypos-42">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<text x="0" y="-4" class="key tap">LGUI</text>
+<use href="#mdi:apple-keyboard-control" xlink:href="#mdi:apple-keyboard-control" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:apple-keyboard-control"/>
 </g>
 <g transform="translate(285, 209) rotate(12.0)" class="key keypos-43">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
@@ -559,22 +556,14 @@ rect.held, rect.combo.held {
 <path d="M490,209 l186,0" class="combo"/>
 <path d="M490,209 l-186,0" class="combo"/>
 <rect rx="6" ry="6" x="476" y="196" width="28" height="26" class="combo"/>
-<a href="#WIN">
-<text x="490" y="209" class="combo tap layer-activator">WIN</text>
+<a href="#MAC">
+<text x="490" y="209" class="combo tap layer-activator">MAC</text>
 </a><text x="490" y="220" class="combo hold">toggle</text>
 </g>
-<g class="combo combopos-1">
-<path d="M620,153 l-59,-45" class="combo"/>
-<path d="M620,153 l59,45" class="combo"/>
-<rect rx="6" ry="6" x="606" y="140" width="28" height="26" class="combo"/>
-<text x="620" y="153" class="combo tap">
-<tspan x="620" dy="-0.6em">BT</tspan><tspan x="620" dy="1.2em">…</tspan>
-</text>
 </g>
 </g>
-</g>
-<g transform="translate(40, 318)" class="layer-WIN">
-<text x="0" y="28" class="label" id="WIN">WIN:</text>
+<g transform="translate(40, 318)" class="layer-MAC">
+<text x="0" y="28" class="label" id="MAC">MAC:</text>
 <g transform="translate(0, 56)">
 <g transform="translate(28, 49)" class="key trans keypos-0">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
@@ -644,7 +633,7 @@ rect.held, rect.combo.held {
 <g transform="translate(28, 105)" class="key keypos-13">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<text x="0" y="-4" class="key tap">LGUI</text>
+<use href="#mdi:apple-keyboard-control" xlink:href="#mdi:apple-keyboard-control" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:apple-keyboard-control"/>
 </g>
 <g transform="translate(84, 105)" class="key trans keypos-14">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
@@ -789,7 +778,7 @@ rect.held, rect.combo.held {
 <g transform="translate(224, 203)" class="key keypos-42">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<use href="#mdi:apple-keyboard-control" xlink:href="#mdi:apple-keyboard-control" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:apple-keyboard-control"/>
+<text x="0" y="-4" class="key tap">LGUI</text>
 </g>
 <g transform="translate(285, 209) rotate(12.0)" class="key trans keypos-43">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key trans side"/>
@@ -820,17 +809,9 @@ rect.held, rect.combo.held {
 <path d="M490,209 l186,0" class="combo"/>
 <path d="M490,209 l-186,0" class="combo"/>
 <rect rx="6" ry="6" x="476" y="196" width="28" height="26" class="combo"/>
-<a href="#WIN">
-<text x="490" y="209" class="combo tap layer-activator">WIN</text>
+<a href="#MAC">
+<text x="490" y="209" class="combo tap layer-activator">MAC</text>
 </a><text x="490" y="220" class="combo hold">toggle</text>
-</g>
-<g class="combo combopos-1">
-<path d="M620,153 l-59,-45" class="combo"/>
-<path d="M620,153 l59,45" class="combo"/>
-<rect rx="6" ry="6" x="606" y="140" width="28" height="26" class="combo"/>
-<text x="620" y="153" class="combo tap">
-<tspan x="620" dy="-0.6em">BT</tspan><tspan x="620" dy="1.2em">…</tspan>
-</text>
 </g>
 </g>
 </g>
@@ -1103,17 +1084,9 @@ rect.held, rect.combo.held {
 <path d="M490,209 l186,0" class="combo"/>
 <path d="M490,209 l-186,0" class="combo"/>
 <rect rx="6" ry="6" x="476" y="196" width="28" height="26" class="combo"/>
-<a href="#WIN">
-<text x="490" y="209" class="combo tap layer-activator">WIN</text>
+<a href="#MAC">
+<text x="490" y="209" class="combo tap layer-activator">MAC</text>
 </a><text x="490" y="220" class="combo hold">toggle</text>
-</g>
-<g class="combo combopos-1">
-<path d="M620,153 l-59,-45" class="combo"/>
-<path d="M620,153 l59,45" class="combo"/>
-<rect rx="6" ry="6" x="606" y="140" width="28" height="26" class="combo"/>
-<text x="620" y="153" class="combo tap">
-<tspan x="620" dy="-0.6em">BT</tspan><tspan x="620" dy="1.2em">…</tspan>
-</text>
 </g>
 </g>
 </g>
@@ -1268,7 +1241,9 @@ rect.held, rect.combo.held {
 <g transform="translate(952, 105)" class="key keypos-27">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<use href="#mdi:mouse-right-click-outline" xlink:href="#mdi:mouse-right-click-outline" x="-9" y="-13" height="18" width="18.0" class="key tap glyph mdi:mouse-right-click-outline"/>
+<text x="0" y="-4" class="key tap">
+<tspan x="0" dy="-1.2em">BT</tspan><tspan x="0" dy="1.2em">CLR</tspan><tspan x="0" dy="1.2em">ALL</tspan>
+</text>
 </g>
 <g transform="translate(28, 161)" class="key keypos-28">
 <rect rx="6" ry="6" x="-26" y="-26" width="52" height="52" class="key side"/>
@@ -1378,17 +1353,9 @@ rect.held, rect.combo.held {
 <path d="M490,209 l186,0" class="combo"/>
 <path d="M490,209 l-186,0" class="combo"/>
 <rect rx="6" ry="6" x="476" y="196" width="28" height="26" class="combo"/>
-<a href="#WIN">
-<text x="490" y="209" class="combo tap layer-activator">WIN</text>
+<a href="#MAC">
+<text x="490" y="209" class="combo tap layer-activator">MAC</text>
 </a><text x="490" y="220" class="combo hold">toggle</text>
-</g>
-<g class="combo combopos-1">
-<path d="M620,153 l-59,-45" class="combo"/>
-<path d="M620,153 l59,45" class="combo"/>
-<rect rx="6" ry="6" x="606" y="140" width="28" height="26" class="combo"/>
-<text x="620" y="153" class="combo tap">
-<tspan x="620" dy="-0.6em">BT</tspan><tspan x="620" dy="1.2em">…</tspan>
-</text>
 </g>
 </g>
 </g>
