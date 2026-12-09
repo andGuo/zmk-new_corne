@@ -78,35 +78,30 @@
             bindings = <&tog 1>;
             key-positions = <46 43>;
         };
-
-        Clear-All-BT {
-            bindings = <&bt BT_CLR_ALL>;
-            key-positions = <20 46>;
-        };
     };
 
     keymap {
         compatible = "zmk,keymap";
 
         default_layer {
-            display-name = "MAC";
+            display-name = "WIN";
             bindings = <
-&kp TAB    &kp Q  &kp W  &kp E     &kp R        &kp T                                          &mmv MOVE_UP                     &kp Y      &kp U        &kp I          &kp O    &kp P     &kp ESC
-&kp LCTRL  &kp A  &kp S  &kp D     &kp F        &kp G                          &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp H      &kp J        &kp K          &kp L    &kp SEMI  &kp SQT
-&kp LSHFT  &kp Z  &kp X  &kp C     &kp V        &kp B      &kp C_PLAY_PAUSE                    &mmv MOVE_DOWN                   &kp N      &kp M        &kp COMMA      &kp DOT  &kp FSLH  &kp RIGHT_SHIFT
-                         &kp LGUI  &td_layer_3  &kp SPACE                                                                       &kp ENTER  &td_layer_2  &kp BACKSPACE
+&kp TAB    &kp Q  &kp W  &kp E      &kp R        &kp T                                          &mmv MOVE_UP                     &kp Y      &kp U        &kp I          &kp O    &kp P     &kp ESC
+&kp LGUI   &kp A  &kp S  &kp D      &kp F        &kp G                          &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp H      &kp J        &kp K          &kp L    &kp SEMI  &kp SQT
+&kp LSHFT  &kp Z  &kp X  &kp C      &kp V        &kp B      &kp C_PLAY_PAUSE                    &mmv MOVE_DOWN                   &kp N      &kp M        &kp COMMA      &kp DOT  &kp FSLH  &kp RIGHT_SHIFT
+                         &kp LCTRL  &td_layer_3  &kp SPACE                                                                       &kp ENTER  &td_layer_2  &kp BACKSPACE
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
         };
 
-        win_layer {
-            display-name = "WIN";
+        mac_layer {
+            display-name = "MAC";
             bindings = <
-&trans    &trans  &trans  &trans            &trans  &trans                    &trans          &trans  &trans  &trans  &trans  &trans  &trans
-&kp LGUI  &trans  &trans  &trans            &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans    &trans  &trans  &trans            &trans  &trans  &trans            &trans          &trans  &trans  &trans  &trans  &trans  &trans
-                          &kp LEFT_CONTROL  &trans  &trans                                    &trans  &trans  &trans
+&trans     &trans  &trans  &trans    &trans  &trans                    &trans          &trans  &trans  &trans  &trans  &trans  &trans
+&kp LCTRL  &trans  &trans  &trans    &trans  &trans            &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans     &trans  &trans  &trans    &trans  &trans  &trans            &trans          &trans  &trans  &trans  &trans  &trans  &trans
+                           &kp LGUI  &trans  &trans                                    &trans  &trans  &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
@@ -128,7 +123,7 @@
             display-name = "SYMBOL";
             bindings = <
 &kp GRAVE     &kp EXCL    &kp AT      &kp HASH  &kp DOLLAR  &kp PERCENT                                      &mmv MOVE_UP                     &kp CARET  &kp AMPS   &kp ASTERISK     &kp BACKSLASH      &kp PIPE               &mkp MB4
-&kp CAPSLOCK  &kp TILDE   &kp C_PREV  &kp UP    &kp C_NEXT  &kp C_VOLUME_UP                  &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp EQUAL  &kp MINUS  &kp LEFT_BRACE   &kp LEFT_BRACKET   &kp LEFT_PARENTHESIS   &mkp RCLK
+&kp CAPSLOCK  &kp TILDE   &kp C_PREV  &kp UP    &kp C_NEXT  &kp C_VOLUME_UP                  &mmv MOVE_LEFT  &mkp LCLK       &mmv MOVE_RIGHT  &kp EQUAL  &kp MINUS  &kp LEFT_BRACE   &kp LEFT_BRACKET   &kp LEFT_PARENTHESIS   &bt BT_CLR_ALL
 &td_rgb       &caps_word  &kp LEFT    &kp DOWN  &kp RIGHT   &kp C_VOLUME_DOWN  &kp C_MUTE                    &mmv MOVE_DOWN                   &kp PLUS   &kp UNDER  &kp RIGHT_BRACE  &kp RIGHT_BRACKET  &kp RIGHT_PARENTHESIS  &mkp MB5
                                       &trans    &trans      &trans                                                                            &trans     &trans     &trans
             >;
